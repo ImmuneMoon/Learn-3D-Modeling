@@ -156,6 +156,8 @@ A few practical pointers:
 ### 4.2 Where to get it
 Only download Blender from these official sources. Search ads and "free download" sites sometimes bundle malware.
 
+To get to the official download page: open your web browser, click in the address bar at the top, type `blender.org/download`, and press **Enter**. For the Microsoft Store option, press the **Windows key**, type `Microsoft Store`, press **Enter**, then search the store for `Blender`. For Steam, open the Steam app and search its **Store** for `Blender`.
+
 | Option | Good for | Notes |
 |---|---|---|
 | **[blender.org/download](https://www.blender.org/download/)** installer | Most people | Adds a Start menu entry and opens `.blend` files with Blender. Needs administrator rights. |
@@ -164,6 +166,10 @@ Only download Blender from these official sources. Search ads and "free download
 | **[Steam](https://store.steampowered.com/app/365670/Blender/)** | People who already use Steam | Free. Steam updates it automatically. On Windows and Linux, Steam installs don't open `.blend` files by double-click. |
 
 Pick the **x64** build for most PCs, or **ARM64** for Windows on Arm laptops. On macOS, Blender 5 needs an Apple Silicon Mac and macOS 13 (Ventura) or newer. On Linux, the official `.tar.xz` works on most recent distributions, and many distributions also package it.
+
+**Running the installer:** open File Explorer (press **Windows key + E**), click **Downloads** on the left, and double-click the Blender file you downloaded. The setup wizard asks, in order (unsure of the exact wording): a welcome screen (click **Next**), the license agreement (tick the box to accept it, then **Next**), which parts to install (leave the defaults, click **Next**), and a ready-to-install screen (click **Install**). Windows then asks whether to allow the app to make changes to your device: click **Yes**, since installing needs administrator rights. Click **Finish** on the last screen.
+
+**Using the portable `.zip`:** in **Downloads**, right-click the `.zip`, choose **Extract All**, pick a folder, and click **Extract**. Open the new folder and double-click `blender.exe`.
 
 > **Tip:** auto-updating stores can move you to a new version in the middle of a project. If that worries you, use the installer or the portable `.zip`, and update when you're ready.
 
@@ -177,15 +183,15 @@ Blender runs on most graphics cards from the last several years, but rendering w
 | Intel | **oneAPI** | Intel Arc A-series or B-series |
 | Apple | **Metal** | Apple Silicon, macOS 13 or newer |
 
-To turn it on:
-1. Go to **Edit** > **Preferences** > **System**.
+To turn it on, with Blender open (Section 4.4 shows how to start it):
+1. Go to **Edit** > **Preferences** > **System**. (**Edit** is in the menu bar along the very top of the Blender window.)
 2. Under **Cycles Render Devices**, pick your backend and check the box for your graphics card.
-3. In **Render Properties**, set **Device** to **GPU Compute**.
+3. In **Render Properties**, set **Device** to **GPU Compute**. **Render Properties** is one of the tabs down the side of the **Properties** editor, at the bottom right of the window (unsure of its exact icon: hover over each tab until its name appears).
 
-Keep your graphics driver up to date from NVIDIA, AMD or Intel directly. Most crashes and display glitches on Windows are driver problems.
+Keep your graphics driver up to date from NVIDIA, AMD or Intel directly. Most crashes and display glitches on Windows are driver problems. To get there, open your web browser, type the maker's site (`nvidia.com`, `amd.com` or `intel.com`) in the address bar, press **Enter**, and look for its **Drivers** page (unsure of the exact link name on each site).
 
 ### 4.4 First launch
-1. Open Blender. A splash screen appears.
+1. Open Blender. If you used the installer or the Microsoft Store, press the **Windows key**, type `blender`, and press **Enter**. For the portable `.zip`, double-click `blender.exe` in its folder; for Steam, click Blender in your Steam **Library**, then its big start button (unsure whether it reads **Play** or **Launch**). A splash screen appears.
 2. Under **New File**, click **General**.
 3. If you have a laptop with no middle mouse button or no number pad, open **Edit** > **Preferences** > **Input** and turn on **Emulate 3 Button Mouse** (then **Alt** + left-drag orbits) and **Emulate Numpad** (then the top-row number keys act as the number pad). A cheap mouse with a clickable scroll wheel is still much nicer (see **Section 17**).
 
@@ -455,7 +461,7 @@ Baking uses the **Cycles** render engine. The short version:
 To animate a character, you give it a skeleton called an **armature**, made of **bones**.
 1. **Shift+A** > **Armature** adds a single bone. In Edit Mode, extrude (**E**) new bones from the end of the last one to build a spine, arms and legs.
 2. Name bones clearly, with **.L** and **.R** suffixes for left and right (such as `upper_arm.L`). Blender then lets you mirror poses and weights.
-3. **Rigify**, an add-on that ships with Blender, can generate a complete, animator-friendly human rig from a template. Turn it on in **Edit** > **Preferences** > **Add-ons**.
+3. **Rigify**, an add-on that ships with Blender, can generate a complete, animator-friendly human rig from a template. Turn it on in **Edit** > **Preferences** > **Add-ons**: type `Rigify` in the search box at the top of that page and tick the checkbox beside it.
 
 ### 10.2 Skinning and weight painting
 **Skinning** links the mesh to the bones.
@@ -500,7 +506,7 @@ Most are added from **Properties** > **Physics**, and their results should be **
 For characters, a simpler trick than full simulation is to make some bones "jiggle" so they lag behind and bounce as the body moves: hair strands, ears, tails, antennae, loose clothing.
 
 The free **[Jiggle Physics](https://extensions.blender.org/add-ons/jiggle-physics/)** extension, by naelstrof, adds this to armature bones:
-- Install it from **Edit** > **Preferences** > **Get Extensions** (it needs Blender 4.2 or newer).
+- Install it from **Edit** > **Preferences** > **Get Extensions** (it needs Blender 4.2 or newer). The first time, Blender asks to allow online access, with a button such as **Allow Online Access** (unsure of the exact label): click it, or the list stays empty. Then type `Jiggle Physics` in the search box at the top and click **Install** beside it.
 - Its controls are in the viewport Sidebar (**N**) under the **Animation** tab. Turn on jiggle for the scene, then check **Jiggle Bone** on individual bones in Pose Mode.
 - Keyframe the bones' rest position and rotation (**I**), or the simulation can droop.
 - It switches itself off during rendering by design, so **bake** the jiggle before you render.
@@ -620,7 +626,7 @@ Walls that are too thin won't print or will snap. For a typical FDM (filament) p
 
 ### 14.5 The 3D Print Toolbox
 The free **[3D Print Toolbox](https://extensions.blender.org/add-ons/print3d-toolbox/)** extension (it was bundled with Blender before 4.2, and is now on the Extensions site, updated in October 2026) does most of these checks for you:
-1. Install it from **Edit** > **Preferences** > **Get Extensions** by searching for "3D Print Toolbox". (The [Batch Image and 3D Tools guide](https://github.com/ImmuneMoon/Batch-Image-and-3D-Tools-GIMP-Blender-Pillow) covers installing extensions in detail.)
+1. Install it from **Edit** > **Preferences** > **Get Extensions** by searching for "3D Print Toolbox" and clicking **Install** beside it (Section 11.2 covers the online-access question Blender asks the first time). (The [Batch Image and 3D Tools guide](https://github.com/ImmuneMoon/Batch-Image-and-3D-Tools-GIMP-Blender-Pillow) covers installing extensions in detail.)
 2. In the 3D Viewport, press **N** and open the **3D Print** tab.
 3. Under **Analyze**, click **Check All**, or run single checks: **Solid** (manifold), **Intersections**, **Degenerate**, **Thickness**, **Overhang** and more. Set the minimum thickness and overhang angle next to each check.
 4. In Edit Mode, click a result to select the faulty geometry.
@@ -755,7 +761,7 @@ When you have a few finished pieces, put them online. [Web Developer Careers, Po
 | **Dark or black patches, or faces that vanish in a game engine** | Flipped normals | Turn on **Face Orientation**, then **Shift+N** (**Recalculate Outside**) in Edit Mode |
 | **Odd pinching or lumps on a smoothed model** | N-gons or poles on a curved surface, or edges too far apart | Rebuild that area with quads, and add support loops near sharp edges |
 | **Edges won't select as a loop, or the mesh tears when moved** | Doubled vertices on top of each other | **Mesh** > **Clean Up** > **Merge by Distance** |
-| **Blender freezes after adding a modifier** | Subdivision level, Array count or Remesh detail set far too high | Wait, or force quit and recover (**File** > **Recover** > **Auto Save**). Raise levels one step at a time. |
+| **Blender freezes after adding a modifier** | Subdivision level, Array count or Remesh detail set far too high | Wait, or force quit and recover (**File** > **Recover** > **Auto Save**). To force quit on Windows, press **Ctrl+Shift+Esc** to open Task Manager, click **Blender** in the list, then **End task**. Raise levels one step at a time. |
 | **The render is black or empty** | No light, no camera, or the object is hidden from renders | Check the Outliner's camera icons, add a light, and set the active camera |
 | **Textures are pink after moving the file** | Blender can't find the image files | **File** > **External Data** > **Find Missing Files**, or **Pack Resources** to store images inside the `.blend` |
 | **The model is the wrong size in the slicer or engine** | Unit mismatch (meters versus millimeters) or unapplied scale | Section 14.2 for printing, Section 13.2 for games. Always test with a simple cube. |
